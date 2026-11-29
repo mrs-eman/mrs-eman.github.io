@@ -71,6 +71,10 @@ def static_checks():
     for f in GIRL + BOY:
         for h in re.findall(r'a/([0-9a-f]{14}\.(?:webp|mp3|png|jpg))', rd(f)):
             if 'a/' + h not in every: notcached.add('a/' + h)
+    for f in GIRL + BOY:
+        for h in set(re.findall(r'(?<![0-9a-f])([0-9a-f]{14})(?![0-9a-f])', rd(f))):
+            for ext in ('webp', 'mp3', 'png', 'jpg'):
+                if os.path.exists(os.path.join(ROOT, 'a', f'{h}.{ext}')) and f'a/{h}.{ext}' not in every: notcached.add(f'a/{h}.{ext}')
     add('Files', 'Every picture and sound is saved for offline', '-', not notcached,
         f'{len(notcached)} not in sw.js: ' + ', '.join(sorted(notcached)[:10]))
 
