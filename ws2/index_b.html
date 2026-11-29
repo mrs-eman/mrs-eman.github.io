@@ -824,7 +824,7 @@ function show(i){active=i;const sec=i/3|0;try{localStorage.setItem('ws9-map'+CFG
   $$('.sheet').forEach((p,k)=>p.hidden=k!==i);
   if(i===1)requestAnimationFrame(drawLines); if(i===2)requestAnimationFrame(()=>TR.forEach(r=>r.size()));if(i===5)requestAnimationFrame(()=>TW.forEach(r=>r.size()))}
 function paint(i){const p=$$('.sheet')[i];$$('.stars img',p).forEach((im,k)=>im.classList.toggle('got',k<score[i]));$$('.tab .got')[i].textContent=score[i]+'/'+NN[i]}
-function win(i,el){score[i]++;paint(i);twinkle();if(el)restart(el,'wig');if(score[i]===NN[i]){try{const K='lfg-map'+CFG.map+'-wsdone',d=JSON.parse(localStorage.getItem(K)||'[]');const kk=i+((((document.querySelectorAll('.sheet')[i]||{}).dataset||{}).v==='1')?'s':'');if(d.map(String).indexOf(kk)<0){d.push(kk);localStorage.setItem(K,JSON.stringify(d))}}catch(e){}setTimeout(()=>{if(score[i]===NN[i])wsDone(i)},700)}}
+function win(i,el){score[i]++;paint(i);twinkle();if(el)restart(el,'wig');if(score[i]===NN[i]){try{const K='lfg-map'+CFG.map+'-wsdone',d=JSON.parse(localStorage.getItem(K)||'[]');const kk=i+((((document.querySelectorAll('.sheet')[i]||{}).dataset||{}).v==='1')?'s':'');if(d.map(String).indexOf(kk)<0){d.push(kk);localStorage.setItem(K,JSON.stringify(d))}}catch(e){}setTimeout(()=>{Promise.resolve(window.__svP).catch(()=>{}).then(()=>{window.__svP=null;if(score[i]===NN[i])wsDone(i)})},700)}}
 function nope(el){boing();play('try');if(el)restart(el,'wrongflash')}
 
 /* tick rows shared by the listening / reading sheets */
@@ -1016,7 +1016,7 @@ function buildSRead(body,si){
   body.innerHTML=`<div class="orows">${ans.map((a,k)=>`<div class="orow crow2 s3row" data-ans="${a}" data-s="${sent(a,k)}"><div class="shead"><span class="n">${k+1}</span><span class="stx">${sent(a,k)}</span></div><div class="opts">${place(a,[pool[2*k],pool[2*k+1]],k).map(w=>`<button class="copt pc" type="button" data-l="${w}" aria-label="${w}"><span class="obp">${pic(w)}</span><svg viewBox="0 0 74 78" preserveAspectRatio="none"><path d="${circlePath()}"/></svg></button>`).join('')}</div></div>`).join('')}</div>`;
   $$('.crow2',body).forEach(row=>{const ans=row.dataset.ans;
     const judge=(b,stroke)=>{if(row.classList.contains('solved'))return;try{window.__wsAct&&__wsAct(si,{j:__wsPath(b)})}catch(_){}
-      if(b.dataset.l===ans){if(stroke)stroke.classList.add('ok');else b.classList.add('mark','ok');row.classList.add('solved');win(si,$('.obp',b));try{const k='sv_'+ans;if(A[k])setTimeout(()=>play(k),650)}catch(_){}}
+      if(b.dataset.l===ans){if(stroke)stroke.classList.add('ok');else b.classList.add('mark','ok');row.classList.add('solved');win(si,$('.obp',b));try{const k='sv_'+ans;if(A[k]){window.__svP=new Promise(r=>setTimeout(()=>{Promise.resolve(play(k)).then(r,r)},650))}}catch(_){}}
       else{wsMiss(ans,b.dataset.l,row);boing();play('try');if(stroke){stroke.classList.add('no');setTimeout(()=>stroke.remove(),900)}else{b.classList.add('mark','no');setTimeout(()=>b.classList.remove('mark','no'),900)}}};
     $$('.copt',row).forEach(b=>b.onclick=e=>{if(e.detail===0)judge(b);else hintCircle(b)});
     drawCircles($('.opts',row),row,judge)});
@@ -1294,7 +1294,7 @@ window.buildSRead2=function(body,si){const ans=shuffle(PLAN.s_read).slice(0,NN[s
   return `<div class="gitem tfi" data-t="${tf[k]?1:0}" data-sw="${sw}"><div class="gcard gs" style="--gimg:url(${GI[ck]});aspect-ratio:${g.w}/${g.h};--px:${px}%;--ph:${P[1]-10}%"><div class="gpic">${pic(a)}</div><div class="glab" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;height:${P[3]}%"><span class="stx2">${s}</span></div></div>
   <div class="tfb"><button type="button" class="tyes" data-v="1" aria-label="Yes, right">✓</button><button type="button" class="tno" data-v="0" aria-label="No, wrong">✗</button></div></div>`}).join('')}</div><img class="gground" alt="" src="${GI.ground}"></div>`;
  body.querySelectorAll('.tfi').forEach(it=>it.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{unlock();if(it.classList.contains('solved'))return;
-  if(b.dataset.v===it.dataset.t){b.classList.add('ok');it.classList.add('solved');it.querySelector('.gcard').classList.add('solved');win(si,b);try{const k='sv_'+it.dataset.sw;if(A[k])setTimeout(()=>play(k),650)}catch(_){}}else{b.classList.add('no');wsMiss(((it.querySelector('.stx2')||it).textContent||'').trim(),b.dataset.v==='1'?'✓ True':'✗ False');nope(b);setTimeout(()=>b.classList.remove('no'),600)}}))};
+  if(b.dataset.v===it.dataset.t){b.classList.add('ok');it.classList.add('solved');it.querySelector('.gcard').classList.add('solved');win(si,b);try{const k='sv_'+it.dataset.sw;if(A[k]){window.__svP=new Promise(r=>setTimeout(()=>{Promise.resolve(play(k)).then(r,r)},650))}}catch(_){}}else{b.classList.add('no');wsMiss(((it.querySelector('.stx2')||it).textContent||'').trim(),b.dataset.v==='1'?'✓ True':'✗ False');nope(b);setTimeout(()=>b.classList.remove('no'),600)}}))};
 
 /* Words reading – Ready to Shine: match each word to its picture */
 window.buildWRead2=function(body,si){const W=pickW(NN[si]);
