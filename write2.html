@@ -15,7 +15,7 @@ html.isboy #home{background:radial-gradient(circle at 35% 30%,#ff7070,#e8262d 70
 html.isboy .tile.on{background:#ffe5e5;box-shadow:inset 0 0 0 5px #ff6b6b,0 0 18px rgba(232,38,45,.4)}
 .tile .st{position:absolute;right:-8%;top:-12%;width:34%;height:auto;opacity:0;transform:scale(.3);transition:.35s cubic-bezier(.3,1.6,.5,1)}
 
-#cv{position:absolute}
+#cv{position:absolute}#wbox{position:absolute;box-sizing:border-box;background:#fff;border:7px dashed #2b8ff0;border-radius:56px;box-shadow:0 0 0 10px #fff,0 10px 24px rgba(30,80,160,.25)}#again{display:none!important}
 .hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:60px;padding:0}
 .hot:active{transform:translateY(4px)}
 #start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.4);z-index:5;cursor:pointer}
@@ -48,7 +48,7 @@ html.isboy #start div{background:linear-gradient(#ff6b6b,#e8262d);box-shadow:0 9
 <div id="stage">
 <button id="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button>
 <div id="tiles"></div>
-<canvas id="cv"></canvas>
+<div id="wbox"></div><canvas id="cv"></canvas>
 <button class="hot" id="again" aria-label="Again"><img src="a/83d7e99b1e4452.webp" alt="" style="width:100%;height:100%;object-fit:contain"></button>
 </div>
 <div id="menu" style="display:none"><div id="mbg"></div><button id="zback" aria-label="Back to Alphabet"><img alt="" src="a/0786acf5c36470.webp"></button><div id="mbox"><button id="mhome" aria-label="Back"><img alt="" src="a/301455d4320529.webp" style="width:100%;height:100%"></button></div></div>
@@ -58,8 +58,8 @@ const A={"pencil": "a/dce7fc3af7bacf.webp", "bgp": "a/b4aeabfd7cdaa2.webp", "bgl
 const isb=()=>document.documentElement.classList.contains('isboy');
 const $=q=>document.querySelector(q),stage=$('#stage'),cv=$('#cv'),c=cv.getContext('2d'),tiles=$('#tiles');
 // layouts measured on the two background pictures
-const LAY={land:{W:1672,H:941,bg:A.bgl,row:[222,227,1450,405],slots:[[222,438],[475,690],[729,944],[982,1197],[1234,1450]],board:[152,426,1519,776],again:[596,770,1076,930],next:[0,0,0,0],home:[34,30,118]},
-           port:{W:1024,H:1536,bg:A.bgp,row:[45,333,978,525],slots:[[45,227],[234,416],[422,603],[610,790],[797,978]],board:[44,558,977,1253],again:[252,1290,772,1486],next:[0,0,0,0],home:[12,12,96]}};
+const LAY={land:{W:1672,H:941,bg:A.bgl,row:[222,227,1450,405],slots:[[222,438],[475,690],[729,944],[982,1197],[1234,1450]],board:[140,418,1532,928],again:[596,770,1076,930],next:[0,0,0,0],home:[34,30,118]},
+           port:{W:1024,H:1536,bg:A.bgp,row:[45,333,978,525],slots:[[45,227],[234,416],[422,603],[610,790],[797,978]],board:[30,548,994,1500],again:[252,1290,772,1486],next:[0,0,0,0],home:[12,12,96]}};
 let LY=null,K=1;
 const imgs={};function img(k){if(!imgs[k]){const i=new Image();i.src=A[k];imgs[k]=i}return imgs[k]}
 const pencil=img('pencil');
@@ -76,14 +76,14 @@ function layout(){const o=innerWidth/innerHeight<0.95?'port':'land';const L=LAY[
     else{const g=A.PG[i],sc=Math.min(th*.5/g[1],tw*.78/g[0]);inner=`<img src="${A['CP_'+T.k]}" style="width:${g[0]*sc}px;height:${g[1]*sc}px;max-width:none;margin-bottom:${(th-g[1]*sc)/2}px" alt="">`}
     return `<div class="tile${own?' img':''}" data-i="${i}" role="button" aria-label="Letter ${T.k}" style="left:${a}px;top:${ry0}px;width:${tw}px;height:${th}px">${inner}<svg class="st" viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.3 5.8 20.7l1.4-6.9L2 9l7-.8z" fill="#ffd23f" stroke="#fff" stroke-width="1.6"/></svg></div>`}).join('');
   [...tiles.children].forEach((t,k)=>{t.classList.toggle('on',k===cur);t.classList.toggle('done',done.has(k))});
-  if(cv.parentNode===stage){const [bx0,by0,bx1,by1]=L.board,pad=18;box(cv,[bx0+pad,by0+pad,bx1-pad,by1-pad]);K=2;cv.width=(bx1-bx0-2*pad)*K;cv.height=(by1-by0-2*pad)*K}return true}
+  box($('#wbox'),L.board);box(document.getElementById('wbox'),L.board);if(cv.parentNode===stage){const [bx0,by0,bx1,by1]=L.board,pad=18;box(cv,[bx0+pad,by0+pad,bx1-pad,by1-pad]);K=2;cv.width=(bx1-bx0-2*pad)*K;cv.height=(by1-by0-2*pad)*K}return true}
 function catmull(pts,steps=10){if(pts.length<3)return pts;const o=[];const P=[pts[0],...pts,pts[pts.length-1]];for(let i=1;i<P.length-2;i++)for(let t=0;t<steps;t++){const u=t/steps,[p0,p1,p2,p3]=[P[i-1],P[i],P[i+1],P[i+2]];o.push([0,1].map(k=>.5*((2*p1[k])+(-p0[k]+p2[k])*u+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u*u+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u*u*u)))}o.push(pts[pts.length-1]);return o}
 function resample(pts,gap){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=o[o.length-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<gap){if(i===pts.length-1&&d>0)o.push(b);continue}const n=Math.floor(d/gap);for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o}
 let CUR_COLS=null;function sparkle(im,x0,y0,w,h){const W=cv.width,H=cv.height,rb=document.createElement('canvas');rb.width=W;rb.height=H;const r=rb.getContext('2d');r.drawImage(im,x0,y0,w,h);r.globalCompositeOperation='source-in';const g=r.createLinearGradient(x0,y0,x0+w,y0+h);(CUR_COLS||(isb()?['#ff7070','#e8262d','#ff5252','#c81e24']:['#ff8cc8','#ff3d9a','#ff6fb5','#ff2d8a'])).forEach((cc,i,a)=>g.addColorStop(i/(a.length-1),cc));r.fillStyle=g;r.fillRect(0,0,W,H);r.globalCompositeOperation='source-atop';const f=h/600;for(let i=0;i<900;i++){const gx=x0+Math.random()*w,gy=y0+Math.random()*h,gr=(.5+Math.random()*1.9)*f;r.fillStyle=['rgba(255,255,255,.95)',isb()?'rgba(255,225,225,.9)':'rgba(255,230,245,.9)','rgba(255,215,90,.9)',isb()?'rgba(150,10,10,.5)':'rgba(200,20,110,.5)'][Math.random()*4|0];r.beginPath();r.arc(gx,gy,gr,0,7);r.fill()}for(let i=0;i<30;i++){const sx=x0+Math.random()*w,sy=y0+Math.random()*h,sr=(5+Math.random()*7)*f;r.fillStyle=Math.random()<.5?'#fff':'#ffe066';r.beginPath();for(let k=0;k<8;k++){const rr=k%2?sr*.38:sr,an=k*Math.PI/4;r.lineTo(sx+Math.cos(an)*rr,sy+Math.sin(an)*rr)}r.fill()}const hl=r.createLinearGradient(0,y0,0,y0+h);hl.addColorStop(0,'rgba(255,255,255,.45)');hl.addColorStop(.45,'rgba(255,255,255,0)');r.fillStyle=hl;r.fillRect(0,0,W,H);
   if(CUR_COLS){const out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d'),sil=document.createElement('canvas');sil.width=W;sil.height=H;const q=sil.getContext('2d');q.drawImage(im,x0,y0,w,h);q.globalCompositeOperation='source-in';q.fillStyle='#1c1230';q.fillRect(0,0,W,H);const d=h*.028;for(let k=0;k<16;k++){const an=k*Math.PI/8;o.drawImage(sil,Math.cos(an)*d,Math.sin(an)*d)}o.drawImage(rb,0,0);return out}return rb}
 let G={};
 function geom(T){const W=cv.width,H=cv.height;const ib=img('L_'+T.k),is=img('L_'+T.k.toLowerCase()),ab=ib.naturalWidth/ib.naturalHeight||.8,as=is.naturalWidth/is.naturalHeight||.8,desc='PGJQY'.includes(T.k);
-  const ext=desc?T.lo*.26:0;let CAP=Math.min(H*.86/(1+Math.max(0,ext-0)),W*.42/ab,W*.42/(as*T.lo));const tot=CAP*(1+ext);const BASE=(H-tot)/2+CAP;
+  const ext=desc?T.lo*.26:0;let CAP=Math.min(H*.84/(1+Math.max(0,ext-0)),W*.42/ab,W*.42/(as*T.lo));const tot=CAP*(1+ext);const BASE=(H-tot)/2+CAP;
   const wb=CAP*ab,ws=CAP*T.lo*as,gap=Math.min(W*.06,(W-wb-ws)/3);const x0=(W-wb-ws-gap)/2;G={W,H,CAP,BASE,f:CAP/700,maxw:W*.46,cx:[x0+wb/2,x0+wb+gap+ws/2]}}
 function part(T,big,bx){const ch=big?T.k:T.k.toLowerCase(),im=img('L_'+ch),desc=!big&&'PGJQY'.includes(T.k);let h=big?G.CAP:G.CAP*T.lo,w=im.naturalWidth*h/im.naturalHeight;if(w>G.maxw){h*=G.maxw/w;w=G.maxw}
   if(bx){const x0=bx.x,y0=bx.y,w=bx.w,h=bx.h,CI=A['C_'+ch]?img('C_'+ch):null;const strokes=PATHS[ch].map(st=>{let p=st.map(([u,v])=>[x0+u*w,y0+v*h]);if(p.length>2)p=catmull(p,12);return resample(p,Math.max(2,5*G.f))});let rb;if(CI&&CI.naturalWidth){rb=document.createElement('canvas');rb.width=cv.width;rb.height=cv.height;rb.getContext('2d').drawImage(CI,x0,y0,w,h)}else if(ZMAP&&BGI.naturalWidth){rb=document.createElement('canvas');rb.width=cv.width;rb.height=cv.height;const r=rb.getContext('2d'),e=h*.06;r.save();r.beginPath();r.rect(x0-e,y0-e,w+2*e,h+2*e);r.clip();r.drawImage(BGI,ZMAP.ix,ZMAP.iy,ZMAP.iw,ZMAP.ih,0,0,cv.width,cv.height);r.restore()}else rb=sparkle(im,x0,y0,w,h);
