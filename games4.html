@@ -840,12 +840,12 @@ function paintChip(){chip.style.display=student?'flex':'none';if(student)chip.in
 paintChip();if(!student)openCard();
 /* --- certificate (Mrs Eman's design; the student's name is written on the line) --- */
 const cov=document.createElement('div');cov.id='certOv';cov.innerHTML='<canvas></canvas><div class="cbtns"><button class="ib csave" type="button" aria-label="Save"><img alt="" src="'+"a/99f06e648b9afc.webp"+'"></button><button class="ib cprint" type="button" aria-label="Print"><img alt="" src="'+"a/8aa8ddc542ea6b.webp"+'"></button><button class="round cclose" type="button" aria-label="Back to games">'+homeSVG+'</button></div>';st.appendChild(cov);
-const cv=cov.querySelector('canvas');const CL={"W": 1611, "H": 1095, "y": 537, "x0": 541, "x1": 1266, "cnt": 726};
+const cv=cov.querySelector('canvas');const CL=(document.documentElement.classList.contains("isboy")?{"W": 1611, "H": 1095, "y": 537, "x0": 541, "x1": 1266, "cnt": 726}:{"W": 1523, "H": 1032, "y": 521, "x0": 499, "x1": 1189, "cnt": 691});/*CLG=*/
 const pr=document.createElement('div');pr.id='certPrint';pr.innerHTML='<img alt="Certificate">';document.body.appendChild(pr);
 let certDrawn=false;
 async function drawCert(){
   try{await Promise.race([document.fonts.load('800 80px "Baloo 2"'),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
-  const im=new Image();im.src=(document.documentElement.classList.contains("isboy")?"a/53cf8ab5fa9842.webp":"a/909435e931bb96.webp");try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  const im=new Image();im.src=(document.documentElement.classList.contains("isboy")?"a/53cf8ab5fa9842.webp":"a/ededb8ef8b7d74.webp");try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
   cv.width=CL.W;cv.height=CL.H;const c=cv.getContext('2d');c.drawImage(im,0,0,CL.W,CL.H);
   const nm=student?student.name:'';const maxW=(CL.x1-CL.x0)*.92;let fs=Math.round(CL.H*.078);
   const FN='"Baloo 2","Arial Rounded MT Bold","Comic Sans MS",sans-serif';
@@ -949,4 +949,4 @@ html.isboy #g3 .dots i.done{background:radial-gradient(circle at 35% 30%,#fff,#f
 </style>
 <script id="g3pjs">(function(){var F=window.fit2;function P(){var p=innerWidth/innerHeight<.8&&typeof cur!=='undefined'&&cur==='g3';document.documentElement.classList.toggle('g3p',p);var W=p?720:1200,H=p?1280:800,s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='scale('+s+')';stage.style.left=((innerWidth-W*s)/2)+'px';stage.style.top=((innerHeight-H*s)/2)+'px';stage._s=s}
 window.fit2=P;removeEventListener('resize',F);addEventListener('resize',P);var S=window.show;window.show=function(id){S(id);P()};show=window.show;P()})();</script>
-</body></html>
+<style id="nobfly2">.bf,.bfw,.mbf,#fly,#g3 .flyer,img[src*="14ff923155ea73"],img[src*="206dc8bc11b0c9"],img[src*="2eea0c1f41d509"],img[src*="3d60019816f39e"],img[src*="447cae72688f36"],img[src*="7530ae1734668f"],img[src*="7b5dfab7461c49"],img[src*="9577b6885d51d7"],img[src*="9c02de830a1538"],img[src*="9cd2a4b6309f17"],img[src*="bad5c0c19dd0bf"],img[src*="d43c4adc0d33ab"],img[src*="d6458839499260"],img[src*="e0330060deafd4"],img[src*="e2b6f0f9760e1f"],img[src*="e6b7fbc673fc82"],img[src*="eb5b8e3f47dc61"],img[src*="f39d013321e931"]{display:none!important;animation:none!important}</style><script id="nobfly2js">(function(){var H=["14ff923155ea73", "206dc8bc11b0c9", "2eea0c1f41d509", "3d60019816f39e", "447cae72688f36", "7530ae1734668f", "7b5dfab7461c49", "9577b6885d51d7", "9c02de830a1538", "9cd2a4b6309f17", "bad5c0c19dd0bf", "d43c4adc0d33ab", "d6458839499260", "e0330060deafd4", "e2b6f0f9760e1f", "e6b7fbc673fc82", "eb5b8e3f47dc61", "f39d013321e931"];function sw(){[].forEach.call(document.querySelectorAll("[style*=background]"),function(e){var b=e.getAttribute("style")||"";for(var i=0;i<H.length;i++)if(b.indexOf(H[i])>=0){e.style.display="none";break}})}addEventListener("load",sw);setTimeout(sw,1500);setTimeout(sw,4000)})();</script></body></html>
