@@ -200,7 +200,7 @@ function rskin(t,w,i,id,n){var k="rd_"+w+"_"+id+"_"+i;if(!D.art[k])k="rd_"+w+"_"
 function hint(el,key,txt){if(D.art[key]){el.className="hint himg";el.innerHTML="<img alt='"+txt+"' src='"+D.art[key]+"'>"}else{el.className="hint";el.textContent=txt}}
 function paint(b,c){b.style.backgroundImage="url("+D.art["tile_"+c]+")"}
 function tile(txt,c,n,cls){var b=document.createElement("button");b.type="button";b.className="tile "+(cls||"");b.style.setProperty("--n",n);b.textContent=txt;b.dataset.c=c;paint(b,c);return b}
-var GDN=new Audio("garden_home.mp3");GDN.loop=false;GDN.volume=.06;function gdn(on){try{if(on){if(GDN.ended)return;var r=GDN.play();if(r&&r.catch)r.catch(function(){})}else GDN.pause()}catch(e){}}
+var GDN=new Audio("garden_home20.mp3");GDN.loop=false;GDN.volume=.06;function gdn(on){try{if(on){if(GDN.ended)return;var r=GDN.play();if(r&&r.catch)r.catch(function(){})}else GDN.pause()}catch(e){}}
 document.addEventListener("pointerdown",function(){if(!$("home").hidden&&GDN.paused)gdn(true)},true);
 function show(id){gdn(id==="home");$("fly").style.zIndex=id==="home"?5:-1;["home","pair"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
 function pos(el,b,W,H){el.style.left=b[0]/W*100+"%";el.style.top=b[1]/H*100+"%";el.style.width=(b[2]-b[0])/W*100+"%";el.style.height=(b[3]-b[1])/H*100+"%"}
