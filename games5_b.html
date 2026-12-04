@@ -872,7 +872,7 @@ const pr=document.createElement('div');pr.id='certPrint';pr.innerHTML='<img alt=
 let certDrawn=false;
 async function drawCert(){
   try{await Promise.race([document.fonts.load('800 80px "Baloo 2"'),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
-  const im=new Image();im.src=(document.documentElement.classList.contains("isboy")?"a/292608316ba3e9.webp":"a/c12413835cda25.webp");try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  const im=new Image();im.src=(document.documentElement.classList.contains("isboy")?"a/e240fedf2cef6f.webp":"a/c12413835cda25.webp");try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
   cv.width=CL.W;cv.height=CL.H;const c=cv.getContext('2d');c.drawImage(im,0,0,CL.W,CL.H);
   const nm=student?student.name:'';const maxW=(CL.x1-CL.x0)*.92;let fs=Math.round(CL.H*.078);
   const FN='"Baloo 2","Arial Rounded MT Bold","Comic Sans MS",sans-serif';
