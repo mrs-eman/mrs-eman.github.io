@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Maker</title><script id="gnet">(function(){var g;try{g=localStorage.getItem("mea-gender")}catch(e){}var p=location.pathname,b=/_b(\.html)?$/.test(p);if((g==="boy")===b)return;if(p.slice(-1)==="/")p+="index";p=p.replace(/\.html$/,"");p=b?p.replace(/_b$/,""):p+"_b";location.replace(p+".html"+location.search+location.hash)})();</script>
+<link rel="icon" href="/favicon-32-n6.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{--a:#f01f7c;--b:#7a3fd0;--soft:#ffe3f0;--dark:#a5004e;--pale:#f6f0ff;--gold:#ffc21a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{font-family:"Baloo 2","Tajawal",system-ui,sans-serif;color:#2b1d52;background:#8fd0f7 url(../a/ec3cb95939378e.webp) center bottom/cover fixed;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;gap:12px}
+.home{width:58px;height:58px;flex:none}.home img{width:100%}
+h1{flex:1;text-align:center;margin:0;font-size:clamp(30px,7vw,46px);color:#fff;text-shadow:0 3px 0 var(--a),0 6px 12px rgba(0,0,0,.18)}
+.sub{direction:rtl;text-align:center;color:#fff;font-weight:700;font-size:18px;margin:4px 0 14px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.card{background:#fffdf7;border:3px dashed var(--soft);border-radius:26px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+h2{direction:rtl;margin:0 0 10px;font-size:21px;color:var(--dark)}
+.map{margin:8px 0 12px;direction:ltr}.map b{display:block;font-size:15px;color:var(--b);margin-bottom:6px}
+.lets{display:flex;flex-wrap:wrap;gap:10px}
+.lt{width:76px;height:76px;border-radius:16px;background:#fff;border:3px solid var(--soft);display:grid;place-items:center;font:700 34px/1 Andika,"Century Gothic","Trebuchet MS",system-ui,sans-serif;color:#2b1d52;letter-spacing:1px;transition:transform .12s;box-shadow:0 4px 0 var(--soft)}
+.lt.on{background:var(--a);border-color:var(--a);color:#fff;transform:translateY(-3px);box-shadow:0 5px 0 var(--dark)}
+.chosen{display:flex;flex-wrap:wrap;gap:10px;direction:ltr}
+.wc{display:flex;align-items:center;gap:6px;background:#fff6d6;border-radius:14px;padding:6px 12px;font-weight:700;font-size:18px}
+.wc img{width:44px;height:44px;object-fit:contain}
+.note{direction:rtl;color:#7a6a99;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;direction:rtl}
+input{font:inherit;font-size:18px;padding:10px 14px;border-radius:16px;border:3px solid #eadff7;min-height:52px;flex:1 1 220px;direction:rtl}
+.btn{background:var(--a);color:#fff;border-radius:30px;padding:10px 26px;font-size:21px;font-weight:800;box-shadow:0 5px 0 var(--dark);min-height:54px;font-family:"Tajawal","Baloo 2",sans-serif}
+.btn.alt{background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #c58a00}
+.btn:disabled{opacity:.45;cursor:default}
+.err{direction:rtl;color:var(--dark);font-weight:700;min-height:24px;margin-top:6px}
+#share{display:none;direction:rtl;margin-top:12px;gap:14px;align-items:center;flex-wrap:wrap}
+.link{direction:ltr;background:var(--pale);border-radius:12px;padding:10px;font-family:monospace;font-size:14px;overflow-wrap:anywhere;flex:1 1 240px}
+</style></head><body>
+<main class="wrap">
+ <div class="top"><a class="home" href="../index.html" aria-label="Home"><img src="../a/da17df72480ff8.webp" alt=""></a><h1>Practice Maker</h1><span class="home"></span></div>
+ <p class="sub">اختيار الحروف، والموقع يصنع ورقة عمل تفاعلية من كلمات وصور وأصوات Listening فقط</p>
+ <section class="card"><h2>١. اختيار الحروف (حتى ٦ حروف)</h2><div id="maps"></div></section>
+ <section class="card"><h2>٢. الكلمات</h2><div class="chosen" id="chosen"><span class="note">لم يتم اختيار حروف بعد.</span></div></section>
+ <section class="card"><h2>٣. ورقة العمل</h2>
+  <div class="row"><button class="btn" id="go" disabled>ابدأ النشاط</button><button class="btn alt" id="sh" disabled>مشاركة</button></div>
+  <div class="err" id="err"></div>
+  <div class="row" id="share"><div class="link" id="lk"></div><span id="cpd" class="note"></span></div>
+ </section>
+</main>
+<script>
+(function(){
+const D={"s": {"pair": "../a/707544157f7ec7.webp", "snd": "../a/001b68975d6909.mp3", "w": [["star", "../a/9bca1f268b226f.webp", "../a/c45944de6073b9.mp3"], ["snake", "../a/e6c354cdac0039.webp", "../a/b9a7c59b29a482.mp3"]]}, "a": {"pair": "../a/5419675c88d31d.webp", "snd": "../a/d71705b7fb4b7b.mp3", "w": [["apple", "../a/3e696c7a020d65.webp", "../a/a207209555cac5.mp3"], ["ant", "../a/7108a9451e5353.webp", "../a/f6e46695c9274c.mp3"]]}, "t": {"pair": "../a/6486b144d91527.webp", "snd": "../a/e53d8ef2bd586e.mp3", "w": [["table", "../a/b99b171c45139b.webp", "../a/1cf13809e16983.mp3"], ["tiger", "../a/cbb18eddd8b51e.webp", "../a/95c0583de39330.mp3"]]}, "p": {"pair": "../a/0c5edb9c735839.webp", "snd": "../a/6f7edd9047ce65.mp3", "w": [["pencil", "../a/02df435f54aed5.webp", "../a/81b98417403d92.mp3"], ["penguin", "../a/f7b25a715246f2.webp", "../a/a42a738afc411d.mp3"]]}, "i": {"pair": "../a/a5c08cb19cb37b.webp", "snd": "../a/bba3ca4c628407.mp3", "w": [["ink", "../a/d6d7cce68eb3f2.webp", "../a/5e5d76d5617fc6.mp3"], ["insect", "../a/29e8e526cdfe30.webp", "../a/429d97e17bc220.mp3"]]}, "n": {"pair": "../a/0ebf2d17edc483.webp", "snd": "../a/5e522e48503bf0.mp3", "w": [["nose", "../a/a609fb3eb17392.webp", "../a/6e49e6cbdeafda.mp3"], ["nest", "../a/483d05edb69238.webp", "../a/565de8b07ac833.mp3"]]}, "c": {"pair": "../a/d39e9a68d67b74.webp", "snd": "../a/c6fb9846022129.mp3", "w": [["cat", "../a/2b3711e9d39e7c.webp", "../a/8d28dedbdda248.mp3"], ["cake", "../a/48ec95d114753d.webp", "../a/b0f8dc5aab2e5d.mp3"]]}, "k": {"pair": "../a/9725125c5e7509.webp", "snd": "../a/893062ffad8fda.mp3", "w": [["kite", "../a/5c2ecc6b9a4f2c.webp", "../a/9125c88fe525f6.mp3"], ["kangaroo", "../a/b2f493d4d134e8.webp", "../a/d6b1665957b68d.mp3"]]}, "e": {"pair": "../a/526691e827e92f.webp", "snd": "../a/fe4a3c8cc569b3.mp3", "w": [["elephant", "../a/b173c78a05b22f.webp", "../a/314f5b1751a2b3.mp3"], ["egg", "../a/74e66dbbe4b405.webp", "../a/2761476d30d368.mp3"]]}, "h": {"pair": "../a/35df9db39b4ab5.webp", "snd": "../a/c6100d257a3901.mp3", "w": [["hat", "../a/18ec20d4662cb3.webp", "../a/11cfc7e2d3473e.mp3"], ["horse", "../a/de511d66990616.webp", "../a/f6ee25d92ca518.mp3"]]}, "r": {"pair": "../a/5accb953fe0cf4.webp", "snd": "../a/6a7ae8105c6270.mp3", "w": [["ring", "../a/c2cda903b4a134.webp", "../a/48cf20530db4ab.mp3"], ["rabbit", "../a/dd173a30403be3.webp", "../a/055b4cba0ead77.mp3"]]}, "m": {"pair": "../a/390671dd8deb8b.webp", "snd": "../a/b97c62ad35de28.mp3", "w": [["mouse", "../a/bd29b23a8c170b.webp", "../a/d2db69d29fcae4.mp3"], ["moon", "../a/ca38bfcdd48d8b.webp", "../a/22923f0a70388c.mp3"]]}, "f": {"pair": "../a/97f53f07b7d809.webp", "snd": "../a/0315908eec7fca.mp3", "w": [["frog", "../a/e93f62226f3513.webp", "../a/20f691d0f64390.mp3"], ["fish", "../a/950296b5190e45.webp", "../a/bb5c6342a69690.mp3"]]}, "d": {"pair": "../a/07f80dd60cc324.webp", "snd": "../a/ab6f2297b4683b.mp3", "w": [["duck", "../a/e8b51e2424e711.webp", "../a/06319ff603bb4d.mp3"], ["dinosaur", "../a/f982ce29684d78.webp", "../a/610e13ea14bb31.mp3"]]}, "g": {"pair": "../a/67aadf5a642503.webp", "snd": "../a/a426bd3c5f76bd.mp3", "w": [["goat", "../a/137699f46c4916.webp", "../a/4a07ed9c8d2c70.mp3"], ["girl", "../a/3babfae65728bd.webp", "../a/c75e86cdcfc0ec.mp3"]]}, "o": {"pair": "../a/cfaedf7842c568.webp", "snd": "../a/55af7b8811b7e2.mp3", "w": [["olive", "../a/55ff740b2bf79d.webp", "../a/d7cc384b0f3805.mp3"], ["octopus", "../a/4fa6546dfe67a7.webp", "../a/1624fa633001d8.mp3"]]}, "l": {"pair": "../a/07704121988304.webp", "snd": "../a/9892bc2606eb2a.mp3", "w": [["lion", "../a/2954b5dc8bd9c9.webp", "../a/1bf96c3f6eb0d8.mp3"], ["lemon", "../a/7a76da63a9680a.webp", "../a/28fd2f49475475.mp3"]]}, "b": {"pair": "../a/d13b42418e1cfb.webp", "snd": "../a/381271dc10b1e8.mp3", "w": [["bike", "../a/e90a78ff083567.webp", "../a/4551ea2b946df3.mp3"], ["boy", "../a/8f2ab92e3cf6cc.webp", "../a/45ba705177b75c.mp3"]]}, "q": {"pair": "../a/1b59c6ac4874f9.webp", "snd": "../a/359f103d9405b5.mp3", "w": [["quilt", "../a/8c1a89859a1042.webp", "../a/6a8259b6199d91.mp3"], ["queen", "../a/be420bad7e6afd.webp", "../a/8292ae83ecf616.mp3"]]}, "j": {"pair": "../a/724a8d609aff1d.webp", "snd": "../a/c2cc904b7d0464.mp3", "w": [["jam", "../a/3a2c9033371dc2.webp", "../a/53baf380963504.mp3"], ["jacket", "../a/a381ea8a3d6910.webp", "../a/55511298f0f2d3.mp3"]]}, "u": {"pair": "../a/2ae5d95c77f396.webp", "snd": "../a/87757d2ab31549.mp3", "w": [["umbrella", "../a/d6f5a58a4f7d13.webp", "../a/5674e2fb3eabbb.mp3"], ["under", "../a/02919bfea2559a.webp", "../a/ecf1b158a57e5b.mp3"]]}, "y": {"pair": "../a/86867d1e014255.webp", "snd": "../a/b4573890bf4590.mp3", "w": [["yo-yo", "../a/2185aaf6fe70c8.webp", "../a/077798fd28b0db.mp3"], ["yellow", "../a/1223fa94f0144d.webp", "../a/3736d412750ba2.mp3"]]}, "w": {"pair": "../a/72300d0532d761.webp", "snd": "../a/22cbc9ece7671c.mp3", "w": [["window", "../a/949753fbafea9b.webp", "../a/fe4953c4e5a280.mp3"], ["whale", "../a/9b1e8a07f299ad.webp", "../a/485135fcc8f482.mp3"]]}, "v": {"pair": "../a/686e793776d724.webp", "snd": "../a/7a63a81bedea4a.mp3", "w": [["van", "../a/743c8387477621.webp", "../a/a0bdb518a9726d.mp3"], ["vase", "../a/d72dcac9ffc8a8.webp", "../a/e8db288151d80a.mp3"]]}, "x": {"pair": "../a/32e98d5dad2850.webp", "snd": "../a/33a34c5889ea4e.mp3", "w": [["box", "../a/5836d99efe3084.webp", "../a/a3a632f06fdbfb.mp3"], ["fox", "../a/71fc832e268aa0.webp", "../a/3890b5eb366365.mp3"]]}, "z": {"pair": "../a/9b84e25e7eaf7a.webp", "snd": "../a/7bef866889f8b8.mp3", "w": [["zoo", "../a/834950a34ae903.webp", "../a/c3b0297ad6dfbd.mp3"], ["zebra", "../a/5a6342712634bb.webp", "../a/59c6bfef82b0f4.mp3"]]}},MAPS=[["s", "a", "t", "p", "i", "n"], ["c", "k", "e", "h", "r"], ["m", "f", "d", "g", "o"], ["l", "b", "q", "j", "u"], ["y", "w", "v", "x", "z"]],SITE="https://mrs-eman.github.io/practice/index.html";
+const $=s=>document.querySelector(s);let sel=[],ac=null,cur=null;
+function play(u){try{if(cur){cur.pause()}cur=new Audio(u);cur.play().catch(()=>{})}catch(e){}}
+const ORD=MAPS.flat();
+MAPS.forEach((m,i)=>{const d=document.createElement('div');d.className='map';d.innerHTML='<b>Map '+(i+1)+'</b><div class="lets"></div>';
+ m.forEach(l=>{const b=document.createElement('button');b.className='lt';b.type='button';b.dataset.l=l;b.setAttribute('aria-label',l.toUpperCase()+l);b.textContent=l.toUpperCase()+l;
+  b.onclick=()=>{const k=sel.indexOf(l);if(k>=0){sel.splice(k,1);b.classList.remove('on')}else{if(sel.length>=6){$('#err').textContent='الحد الأقصى ٦ حروف في المرة.';return}sel.push(l);b.classList.add('on');play(D[l].snd)}$('#err').textContent='';upd()};
+  d.querySelector('.lets').appendChild(b)});$('#maps').appendChild(d)});
+function url(){sel.sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));return '?l='+sel.join('')}
+function upd(){const c=$('#chosen');$('#share').style.display='none';
+ if(!sel.length){c.innerHTML='<span class="note">لم يتم اختيار حروف بعد.</span>';$('#go').disabled=$('#sh').disabled=true;return}
+ $('#go').disabled=$('#sh').disabled=false;c.innerHTML='';
+ sel.slice().sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).forEach(l=>D[l].w.forEach(w=>{const s=document.createElement('button');s.type='button';s.className='wc';s.innerHTML='<img alt="" src="'+w[1]+'">'+w[0];s.onclick=()=>play(w[2]);c.appendChild(s)}))}
+$('#go').onclick=()=>{location.href='index.html'+url()};
+$('#sh').onclick=()=>{const u=SITE+url();$('#lk').textContent=u;$('#share').style.display='flex';$('#cpd').textContent='';
+ if(navigator.share){navigator.share({title:'Practice Maker',url:u}).catch(()=>{});return}
+ try{navigator.clipboard.writeText(u).then(()=>{$('#cpd').textContent='تم نسخ الرابط ✓'},()=>{})}catch(e){}};
+})();
+</script></body></html>
