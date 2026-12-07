@@ -1,6 +1,6 @@
 {
-  "name": "Mrs Eman's Alphabet World",
-  "short_name": "Mrs Eman Alphabet",
+  "name": "Alphabet Kingdom",
+  "short_name": "Alphabet Kingdom",
   "start_url": "/index.html?twa=1",
   "scope": "/",
   "display": "fullscreen",
