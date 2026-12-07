@@ -9,7 +9,7 @@
   "theme_color": "#ff4f93",
   "icons": [
     {
-      "src": "/icon-1024-n6.png",
+      "src": "https://cdn.jsdelivr.net/gh/mrs-eman/mrs-eman.github.io@main/icon-1024-n6.png",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
