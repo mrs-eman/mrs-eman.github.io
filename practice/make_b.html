@@ -34,7 +34,9 @@ input{font:inherit;font-size:18px;padding:10px 14px;border-radius:16px;border:3p
 <main class="wrap">
  <div class="top"><a class="home" href="../index_b.html" aria-label="Home"><img src="../a/3986282d2e3b27.webp" alt=""></a><h1>Practice Maker</h1><span class="home"></span></div>
  <p class="sub">اختيار الحروف، والموقع يصنع ورقة عمل تفاعلية من كلمات وصور وأصوات Listening فقط</p>
- <section class="card"><h2>١. اختيار الحروف (حتى ٦ حروف)</h2><div id="maps"></div></section>
+ <div class="pmGrid"><div class="pmP" id="pmP"></div><div class="pmSide">
+<div class="pmC"><img class="hd" src="../a/c49436b3eed557.webp" alt="2. Words"><div class="bd" id="pmWords"></div></div>
+<div class="pmC ws"><img class="ic" src="../a/c7ded9c00efb58.webp" alt=""><div class="mid"><img class="t" src="../a/a1709271397f82.webp" alt="3. Worksheet"><div class="pmL" id="pmLet"></div></div><button class="pmS" id="pmGo" type="button" disabled><img src="../a/b999613ffaf793.webp" alt="Start Activity"></button></div></div></div><section class="card"><h2>١. اختيار الحروف (حتى ٦ حروف)</h2><div id="maps"></div></section>
  <section class="card"><h2>٢. الكلمات</h2><div class="chosen" id="chosen"><span class="note">لم يتم اختيار حروف بعد.</span></div></section>
  <section class="card"><h2>٣. ورقة العمل</h2>
   <div class="row"><button class="btn" id="go" disabled>ابدأ النشاط</button></div>
@@ -58,4 +60,48 @@ function upd(){const c=$('#chosen');
  sel.slice().sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).forEach(l=>D[l].w.forEach(w=>{const s=document.createElement('button');s.type='button';s.className='wc';s.innerHTML='<img alt="" src="'+w[1]+'">'+w[0];s.onclick=()=>play(w[2]);c.appendChild(s)}))}
 $('#go').onclick=()=>{location.href='index_b.html'+url()};
 })();
-</script></body></html>
+</script><style id="pmnew">
+html{background:#86c95a!important;min-height:100%}body{background:transparent!important;position:relative}
+body::before{content:"";position:fixed;left:0;top:0;width:100vw;height:100lvh;background:url(../a/311717ed55dde1.webp) 96% bottom/cover no-repeat;z-index:-1}
+.wrap{max-width:760px!important;padding-bottom:24px!important}
+.wrap>.top h1,.wrap>.sub,.wrap>section.card{display:none!important}
+.wrap>.top{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));z-index:5}
+.pmGrid{display:block;padding-top:54px}
+.pmP{position:relative;width:100%;aspect-ratio:1536/1024;background:url(../a/194ad4e25a0473.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(0,60,120,.25));margin:0 auto 6px}
+.pmT{position:absolute;border-radius:14%;background:transparent;padding:0;transition:transform .12s}
+.pmT:active{transform:scale(.94)}
+.pmT.on{background:color-mix(in srgb,#e0242b 22%,transparent);box-shadow:0 0 0 4px #e0242b inset}
+.pmT.on::after{content:"✓";position:absolute;right:-8%;top:-18%;width:34%;aspect-ratio:1;border-radius:50%;background:#e0242b;color:#fff;font:800 clamp(11px,1.6vw,18px)/1 system-ui;display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pmC{background:#fefdfd;border:clamp(4px,.6vw,7px) solid #f5c000;border-radius:clamp(22px,3vw,40px);padding:clamp(10px,1.6vw,18px) clamp(12px,2vw,22px);margin:0 auto 14px;box-shadow:0 0 0 2px #ffe27a inset,0 8px 14px rgba(0,60,120,.18);display:flex;align-items:center;gap:clamp(8px,1.4vw,16px)}
+.pmC .hd{flex:none;width:clamp(110px,16vw,200px)}
+.pmC .bd{flex:1;min-width:0}
+.pmEmpty{border:2px solid #e0242b;background:#fdf3ec;border-radius:40px;padding:10px 16px;text-align:center;font:italic 800 clamp(15px,2vw,24px)/1.2 "Baloo 2",system-ui;color:#1d1a6b}
+.pmW{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.pmW .wc{background:#fff6d6;border-radius:14px;padding:5px 12px;font-weight:700;font-size:clamp(15px,1.8vw,22px);display:flex;align-items:center;gap:6px}
+.pmW .wc img{width:clamp(36px,3.6vw,52px);height:clamp(36px,3.6vw,52px);object-fit:contain}
+.pmL{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font:700 clamp(20px,2.6vw,32px)/1 Andika,system-ui;color:#1d1a6b}
+.pmL span{background:#fff;border:3px solid #e0242b;border-radius:12px;padding:4px 8px}
+.pmS{flex:none;width:clamp(150px,20vw,270px);padding:0;background:none}
+.pmS img{width:100%;display:block}
+.pmS:disabled{opacity:.45;filter:grayscale(.4)}
+.pmC.ws .ic{flex:none;width:clamp(56px,8vw,110px)}
+.pmC.ws .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pmC.ws .mid img.t{width:clamp(140px,20vw,250px)}
+@media (orientation:portrait){.pmP,.pmC{width:96%}}
+@media (max-width:560px){.pmC{flex-direction:column}.pmC .hd{width:150px}.pmS{width:220px}}
+@media (orientation:landscape) and (min-width:820px){
+ .wrap.wrap{max-width:none!important;width:auto!important;margin:0 auto!important;padding:0 2.5vw 20px!important}
+ .pmGrid{padding-top:10px} .pmP,.pmC{width:100%!important} .pmP{margin:0 auto 10px}
+ .pmC .hd{width:clamp(160px,17vw,240px)} .pmW .wc{font-size:clamp(18px,1.9vw,26px)} .pmW .wc img{width:clamp(44px,4.4vw,64px);height:clamp(44px,4.4vw,64px)}
+ .pmEmpty{font-size:clamp(20px,2.4vw,32px)} .pmL{font-size:clamp(24px,2.8vw,38px)}
+ .pmC.ws .ic{width:clamp(80px,9vw,130px)} .pmC.ws .mid img.t{width:clamp(200px,22vw,320px)} .pmS{width:clamp(220px,24vw,340px)}
+}
+</style><script id="pmnewjs">(function(){var T=[[29.446, 35.645, 8.664, 8.984], [40.195, 35.645, 8.274, 8.984], [50.489, 35.645, 8.208, 8.984], [60.782, 35.645, 8.208, 8.984], [71.14, 35.645, 8.404, 8.984], [81.629, 35.742, 8.73, 8.984], [29.511, 47.852, 8.73, 8.203], [40.261, 47.852, 8.534, 8.203], [50.879, 47.949, 8.469, 8.203], [61.433, 47.852, 8.534, 8.203], [72.052, 47.949, 8.73, 8.203], [29.577, 59.277, 9.186, 8.789], [40.782, 59.375, 8.599, 8.789], [51.466, 59.375, 8.795, 8.789], [62.345, 59.375, 8.73, 8.789], [73.16, 59.375, 9.055, 8.789], [29.577, 71.387, 8.99, 7.812], [40.717, 71.484, 8.664, 7.812], [51.596, 71.484, 8.925, 7.812], [62.736, 71.484, 8.534, 7.812], [73.55, 71.484, 9.381, 7.812], [29.642, 83.496, 8.925, 8.594], [40.717, 83.496, 9.121, 8.594], [51.857, 83.496, 8.99, 8.594], [62.866, 83.496, 9.121, 8.594], [74.202, 83.594, 9.577, 8.594]],P=document.getElementById("pmP"),lts=[].slice.call(document.querySelectorAll("#maps .lt")),hs=[];
+T.forEach(function(r,i){var b=document.createElement("button");b.type="button";b.className="pmT";b.style.cssText="left:"+r[0]+"%;top:"+r[1]+"%;width:"+r[2]+"%;height:"+r[3]+"%";b.setAttribute("aria-label",lts[i]?lts[i].textContent:"");b.onclick=function(){if(lts[i])lts[i].click();sync()};P.appendChild(b);hs.push(b)});
+var go=document.getElementById("go"),pg=document.getElementById("pmGo");pg.onclick=function(){go.click()};
+function sync(){hs.forEach(function(b,i){b.classList.toggle("on",!!(lts[i]&&lts[i].classList.contains("on")))});
+var on=lts.filter(function(l){return l.classList.contains("on")});pg.disabled=go.disabled;
+var W=document.getElementById("pmWords"),ch=document.getElementById("chosen");
+if(!on.length){W.innerHTML='<div class="pmEmpty">No letters have been selected yet.</div>'}else{W.innerHTML='<div class="pmW"></div>';var box=W.firstChild;[].slice.call(ch.querySelectorAll(".wc")).forEach(function(c){var n=c.cloneNode(true);n.onclick=function(){c.click()};box.appendChild(n)})}
+document.getElementById("pmLet").innerHTML=on.map(function(l){return "<span>"+l.textContent+"</span>"}).join("")}
+new MutationObserver(sync).observe(document.getElementById("chosen"),{childList:true});sync()})();</script></body></html>
