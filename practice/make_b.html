@@ -34,7 +34,7 @@ input{font:inherit;font-size:18px;padding:10px 14px;border-radius:16px;border:3p
 <main class="wrap">
  <div class="top"><a class="home" href="../index_b.html" aria-label="Home"><img src="../a/3986282d2e3b27.webp" alt=""></a><h1>Practice Maker</h1><span class="home"></span></div>
  <p class="sub">اختيار الحروف، والموقع يصنع ورقة عمل تفاعلية من كلمات وصور وأصوات Listening فقط</p>
- <div class="pmGrid"><div class="pmP" id="pmP"></div><div class="pmSide">
+ <div class="pmGrid"><div class="pmP" id="pmP"></div><div class="pmPort" id="pmPort"></div><div class="pmSide">
 <div class="pmC"><img class="hd" src="../a/c49436b3eed557.webp" alt="2. Words"><div class="bd" id="pmWords"></div></div>
 <div class="pmC ws"><img class="ic" src="../a/c7ded9c00efb58.webp" alt=""><div class="mid"><img class="t" src="../a/a1709271397f82.webp" alt="3. Worksheet"><div class="pmL" id="pmLet"></div></div><button class="pmS" id="pmGo" type="button" disabled><img src="../a/b999613ffaf793.webp" alt="Start Activity"></button></div></div></div><section class="card"><h2>١. اختيار الحروف (حتى ٦ حروف)</h2><div id="maps"></div></section>
  <section class="card"><h2>٢. الكلمات</h2><div class="chosen" id="chosen"><span class="note">لم يتم اختيار حروف بعد.</span></div></section>
@@ -88,6 +88,20 @@ body::before{content:"";position:fixed;left:0;top:0;width:100vw;height:100lvh;ba
 .pmC.ws .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pmC.ws .mid img.t{width:clamp(140px,20vw,250px)}
 @media (orientation:portrait){.pmP,.pmC{width:96%}}
+
+.pmPort{display:none}
+@media (orientation:portrait){
+ .pmP{display:none!important}
+ .pmPort{display:block;width:96%;margin:0 auto 12px;background:#fefdfd;border:5px solid #f5c000;border-radius:28px;padding:10px 10px 14px;box-shadow:0 0 0 2px #ffe27a inset,0 8px 14px rgba(0,60,120,.18)}
+ .pmPort .ph{width:100%;margin:-4px 0 6px}
+ .pmPort .pr{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:8px;margin:12px 0}
+ .pmPort .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .pmPort .cr{background-image:url(../a/e06eb5b0e63d8c.webp);background-repeat:no-repeat}
+ .pmPort .tb{position:relative;border-radius:14px;padding:0;border:0;transition:transform .12s}
+ .pmPort .tb:active{transform:scale(.94)}
+ .pmPort .tb.on{box-shadow:0 0 0 4px #e0242b;background-color:transparent}
+ .pmPort .tb.on::after{content:"✓";position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:#e0242b;color:#fff;font:800 15px/24px system-ui;text-align:center}
+}
 @media (max-width:560px){.pmC{flex-direction:column}.pmC .hd{width:150px}.pmS{width:220px}}
 @media (orientation:landscape) and (min-width:820px){
  .wrap.wrap{max-width:none!important;width:auto!important;margin:0 auto!important;padding:0 2.5vw 20px!important}
@@ -98,8 +112,15 @@ body::before{content:"";position:fixed;left:0;top:0;width:100vw;height:100lvh;ba
 }
 </style><script id="pmnewjs">(function(){var T=[[29.362, 35.254, 8.724, 9.082], [40.169, 35.254, 8.268, 9.082], [50.456, 35.254, 8.203, 9.082], [60.742, 35.254, 8.268, 9.082], [71.094, 35.254, 8.398, 9.082], [81.576, 35.254, 8.789, 9.082], [29.427, 47.461, 8.789, 8.203], [40.234, 47.461, 8.529, 8.203], [50.846, 47.461, 8.464, 8.203], [61.328, 47.461, 8.659, 8.203], [72.07, 47.461, 8.659, 8.203], [29.492, 58.984, 9.245, 9.082], [40.69, 58.984, 8.724, 9.082], [51.497, 58.984, 8.724, 9.082], [62.305, 58.984, 8.724, 9.082], [73.112, 58.984, 9.18, 9.082], [29.557, 70.996, 8.984, 8.984], [40.69, 70.996, 8.724, 8.984], [51.562, 70.996, 8.919, 8.984], [62.695, 70.996, 8.594, 8.984], [73.503, 70.996, 9.44, 8.984], [29.557, 83.105, 8.984, 9.18], [40.625, 83.105, 9.18, 9.18], [51.823, 83.105, 8.919, 9.18], [62.826, 83.105, 9.18, 9.18], [74.154, 83.105, 9.57, 9.18]],P=document.getElementById("pmP"),lts=[].slice.call(document.querySelectorAll("#maps .lt")),hs=[];
 T.forEach(function(r,i){var b=document.createElement("button");b.type="button";b.className="pmT";b.style.cssText="left:"+r[0]+"%;top:"+r[1]+"%;width:"+r[2]+"%;height:"+r[3]+"%";b.setAttribute("aria-label",lts[i]?lts[i].textContent:"");b.onclick=function(){if(lts[i])lts[i].click();sync()};P.appendChild(b);hs.push(b)});
+var RAW=[[451, 365, 134, 85], [617, 365, 127, 85], [775, 365, 126, 85], [933, 365, 127, 85], [1092, 365, 129, 85], [1253, 365, 135, 85], [452, 490, 135, 76], [618, 490, 131, 76], [781, 490, 130, 76], [942, 490, 133, 76], [1107, 490, 133, 76], [453, 608, 142, 85], [625, 608, 134, 85], [791, 608, 134, 85], [957, 608, 134, 85], [1123, 608, 141, 85], [454, 731, 138, 84], [625, 731, 134, 84], [792, 731, 137, 84], [963, 731, 132, 84], [1129, 731, 145, 84], [454, 855, 138, 86], [624, 855, 141, 86], [796, 855, 137, 86], [965, 855, 141, 86], [1139, 855, 147, 86]],PW=1536,PH=1024,pp=document.getElementById("pmPort");
+function crop(el,x,y,w,h){el.className+=" cr";el.style.aspectRatio=w+"/"+h;el.style.backgroundSize=(PW/w*100)+"% "+(PH/h*100)+"%";el.style.backgroundPosition=(x/(PW-w)*100)+"% "+(y/(PH-h)*100)+"%"}
+var hd=document.createElement("div");hd.className="ph";crop(hd,60,0,1420,RAW[0][1]-30);pp.appendChild(hd);
+var rows={};RAW.forEach(function(r,i){(rows[r[1]]=rows[r[1]]||[]).push(i)});var ph=[];
+Object.keys(rows).sort(function(a,b){return a-b}).forEach(function(y){var ids=rows[y],r0=RAW[ids[0]],pad=16;
+var row=document.createElement("div");row.className="pr";var lb=document.createElement("div");crop(lb,125,r0[1]-pad,r0[0]-125-6,r0[3]+2*pad);row.appendChild(lb);
+var tl=document.createElement("div");tl.className="tl";ids.forEach(function(i){var r=RAW[i],b=document.createElement("button");b.type="button";b.className="tb";crop(b,r[0]-pad,r[1]-pad,r[2]+2*pad,r[3]+2*pad);b.setAttribute("aria-label",lts[i]?lts[i].textContent:"");b.onclick=function(){if(lts[i])lts[i].click();sync()};tl.appendChild(b);ph[i]=b});row.appendChild(tl);pp.appendChild(row)});
 var go=document.getElementById("go"),pg=document.getElementById("pmGo");pg.onclick=function(){go.click()};
-function sync(){hs.forEach(function(b,i){b.classList.toggle("on",!!(lts[i]&&lts[i].classList.contains("on")))});
+function sync(){hs.forEach(function(b,i){var o=!!(lts[i]&&lts[i].classList.contains("on"));b.classList.toggle("on",o);if(ph[i])ph[i].classList.toggle("on",o)});
 var on=lts.filter(function(l){return l.classList.contains("on")});pg.disabled=go.disabled;
 var W=document.getElementById("pmWords"),ch=document.getElementById("chosen");
 if(!on.length){W.innerHTML='<div class="pmEmpty">No letters have been selected yet.</div>'}else{W.innerHTML='<div class="pmW"></div>';var box=W.firstChild;[].slice.call(ch.querySelectorAll(".wc")).forEach(function(c){var n=c.cloneNode(true);n.onclick=function(){c.click()};box.appendChild(n)})}
