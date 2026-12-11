@@ -123,7 +123,7 @@ function draw(t){const {W,H,BASE,f}=G;c.clearRect(0,0,W,H);if((ZI>=0||A.PG)&&P.l
   })}
 layout();geom(LET[0]);requestAnimationFrame(frame);
 Promise.all(LET.flatMap(T=>[img('L_'+T.k),img('L_'+T.k.toLowerCase())]).map(x=>x.complete&&x.naturalWidth?1:new Promise(r=>{x.addEventListener('load',r,{once:true});x.addEventListener('error',r,{once:true})}))).then(()=>{LY=null;layout();try{tintMenu()}catch(e){}});
-addEventListener('resize',()=>{if(layout()&&P.length)start(cur,true)});addEventListener('hashchange',()=>{LY=null;layout()});
+let __lw=innerWidth,__lo=innerWidth/innerHeight<0.95;addEventListener('resize',()=>{const o=innerWidth/innerHeight<0.95;if(o===__lo&&Math.abs(innerWidth-__lw)<40&&LY&&P.length){const L=LY,SA2=__sa();const s=Math.min((innerWidth-SA2.l-SA2.r)/L.W,(innerHeight-SA2.t-SA2.b)/L.H);stage.style.transform=`scale(${s})`;stage.style.left=(SA2.l+(innerWidth-SA2.l-SA2.r-L.W*s)/2)+'px';stage.style.top=(SA2.t+(innerHeight-SA2.t-SA2.b-L.H*s)/2)+'px';return}__lw=innerWidth;__lo=o;if(layout()&&P.length)start(cur,true)});addEventListener('hashchange',()=>{LY=null;layout()});
 const PAL={r:['#ff6b6b','#e8262d','#ff4040','#c81e24'],y:['#ffe066','#ffc400','#ffd21f','#f0a800'],c:['#6cc4ff','#1f8fe0','#45aaf2','#1679c9'],g:['#7ee05a','#2fb52a','#4fcf3a','#229a1f'],o:['#ffb05a','#ff7a00','#ff9330','#e06400'],b:['#5b7bff','#1f3fd6','#3a5cf0','#1a33b0']};
 const ORDC=LET.length===6?'rycogp':'rycog';PAL.p=['#c58cff','#8a3fe0','#a35cf0','#6f2bc4'];const colOf=i=>PAL[ORDC[i]||'r'];
 function tintImg(im,cols,H){const h=H,w=im.naturalWidth*h/im.naturalHeight,pd=Math.ceil(h*.05),cvs=document.createElement('canvas');cvs.width=w+pd*2;cvs.height=h+pd*2;const r=cvs.getContext('2d');
