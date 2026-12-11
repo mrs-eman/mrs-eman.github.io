@@ -4,7 +4,7 @@
 <script>(function(){var q=new URLSearchParams(location.search),u=q.get('u')||'index.html';
 if(!/^[a-z0-9_\-]+\.html$/i.test(u)){location.replace('index.html');return}
 var f=document.getElementById('rf');f.src=u+'?inframe=1';
-function fit(){var W=innerWidth,H=innerHeight;if(H>W){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}}
+function fit(){var W=innerWidth,H=innerHeight;if(H>W){f.style.width='100dvh';f.style.height='100vw';f.style.transform='translateX(100vw) rotate(90deg)';if(!CSS.supports('height','100dvh')){f.style.width=H+'px'}}else{f.style.width='100vw';f.style.height='100dvh';f.style.transform='none';if(!CSS.supports('height','100dvh')){f.style.height=H+'px'}}}
 fit();addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);setTimeout(fit,300);
 f.addEventListener('load',function(){try{var L=f.contentWindow.location,p=L.pathname.split('/').pop();if(p&&p!==u){location.href=L.pathname+L.search.replace(/([?&])inframe=1&?/,'$1').replace(/[?&]$/,'')+L.hash}}catch(e){}});
 })();</script></body></html>
