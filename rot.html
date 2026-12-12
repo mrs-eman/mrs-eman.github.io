@@ -1,10 +1,10 @@
 <!doctype html><html lang="en" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8ad3f8"><title>Alphabet Kingdom</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#8ad3f8;overscroll-behavior:none}#rf{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#8ad3f8}</style></head>
-<body><iframe id="rf" allow="autoplay; fullscreen"></iframe>
+<style>html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;overflow:hidden;background:#8ad3f8;overscroll-behavior:none}#rf{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#8ad3f8}</style></head>
+<body><iframe id="rf" scrolling="no" allow="autoplay; fullscreen"></iframe>
 <script>(function(){var q=new URLSearchParams(location.search),u=q.get('u')||'index.html';
 if(!/^[a-z0-9_\-]+\.html$/i.test(u)){location.replace('index.html');return}
 var f=document.getElementById('rf');f.src=u+'?inframe=1';
-function fit(){var W=innerWidth,H=innerHeight;if(H>W){f.style.width='100dvh';f.style.height='100vw';f.style.transform='translateX(100vw) rotate(90deg)';if(!CSS.supports('height','100dvh')){f.style.width=H+'px'}}else{f.style.width='100vw';f.style.height='100dvh';f.style.transform='none';if(!CSS.supports('height','100dvh')){f.style.height=H+'px'}}}
+function fit(){var W=innerWidth,H=innerHeight;if(H>W){f.style.width=CSS.supports('height','100lvh')?'100lvh':H+'px';f.style.height='100vw';f.style.transform='translateX(100vw) rotate(90deg)'}else{f.style.width='100vw';f.style.height=CSS.supports('height','100lvh')?'100lvh':H+'px';f.style.transform='none'}}
 fit();addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);setTimeout(fit,300);
 f.addEventListener('load',function(){try{var L=f.contentWindow.location,p=L.pathname.split('/').pop();if(p&&p!==u){location.href=L.pathname+L.search.replace(/([?&])inframe=1&?/,'$1').replace(/[?&]$/,'')+L.hash}}catch(e){}});
 })();</script></body></html>
