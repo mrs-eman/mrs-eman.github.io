@@ -1,7 +1,7 @@
 // Mrs Eman Alphabet - offline support.
 // On first open the whole site (pages, pictures, sounds, videos) is saved on the device,
 // so every map, game and worksheet opens later without internet.
-const CACHE='alphabet-world-v406';
+const CACHE='alphabet-world-v407';
 const FONTS='alphabet-fonts-1';
 const FILES='alphabet-files-1'; // pictures in /a/ never change their name, so they are kept across updates
 const isShared=p=>p.startsWith('/a/');
@@ -108,9 +108,9 @@ async function page(req){
               await c.match(p.endsWith('.html')?p.slice(0,-5):p+'.html')||
               await c.match(p.endsWith('/')?p+'index.html':p+'/index.html')||
               await c.match(req,{ignoreSearch:true});
-  const net=fetch(req).then(async res=>{if(res.ok){const r=await clean(res);c.put(req,r.clone());return r}return res});
-  // a saved copy opens at once; the fresh copy is fetched quietly for next time
-  if(saved){net.catch(()=>{});return saved}
+  const net=fetch(req,{cache:'no-cache'}).then(async res=>{if(res.ok){const r=await clean(res);c.put(req,r.clone());return r}return res});
+  // newest page first (so old pictures never flash); the saved copy is used when offline or the internet is slow
+  if(saved){try{const r=await Promise.race([net,new Promise((_,j)=>setTimeout(()=>j(0),3000))]);if(r&&r.ok)return r}catch(e){}net.catch(()=>{});return saved}
   try{const r=await net;if(r)return r}catch(e){}
   return (await c.match('/index.html'))||Response.error();
 }
