@@ -642,7 +642,7 @@ function centerStrokes(strokes,img,x0,y0,w,h,lw,orig){const K=2,N=440,c=document
   const r2=Math.SQRT2;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!D[i])continue;let v=D[i];if(x>0)v=Math.min(v,D[i-1]+1);if(y>0){v=Math.min(v,D[i-N]+1);if(x>0)v=Math.min(v,D[i-N-1]+r2);if(x<N-1)v=Math.min(v,D[i-N+1]+r2)}D[i]=v}
   for(let y=N-1;y>=0;y--)for(let x=N-1;x>=0;x--){const i=y*N+x;if(!D[i])continue;let v=D[i];if(x<N-1)v=Math.min(v,D[i+1]+1);if(y<N-1){v=Math.min(v,D[i+N]+1);if(x<N-1)v=Math.min(v,D[i+N+1]+r2);if(x>0)v=Math.min(v,D[i+N-1]+r2)}D[i]=v}
   const at=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=N||y>=N?0:D[y*N+x]};const R=lw*.5/K;
-  return strokes.map((st,si)=>{if(st.length<2)return st;const straight=orig&&orig[si]&&orig[si].length===2;let len=0;for(let i=1;i<st.length;i++)len+=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]);
+  const res=strokes.map((st,si)=>{if(st.length<2)return st;const straight=orig&&orig[si]&&orig[si].length===2;let len=0;for(let i=1;i<st.length;i++)len+=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]);
     if(len<lw){let best=[0,0],bv=-1,p=st[0];for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const v=at(p[0]/K+dx,p[1]/K+dy)-Math.hypot(dx,dy)*.01;if(v>bv){bv=v;best=[dx,dy]}}return st.map(q=>[q[0]+best[0]*K,q[1]+best[1]*K])}
     const off=[];let out=st.map((p,i)=>{const A=st[Math.max(0,i-3)],B=st[Math.min(st.length-1,i+3)];let tx=B[0]-A[0],ty=B[1]-A[1];const L=Math.hypot(tx,ty)||1;const nx=-ty/L,ny=tx/L;
       let bt=0,bv=-1;for(let t=-R;t<=R;t+=.5){const v=at(p[0]/K+nx*t,p[1]/K+ny*t)-Math.abs(t)*.02;if(v>bv){bv=v;bt=t}}off.push(bv>0?bt:null);return bv>0?[p[0]+nx*bt*K,p[1]+ny*bt*K]:p});
@@ -650,7 +650,8 @@ function centerStrokes(strokes,img,x0,y0,w,h,lw,orig){const K=2,N=440,c=document
       const [p0,p1]=[st[0],st[n-1]],tx=p1[0]-p0[0],ty=p1[1]-p0[1],L=Math.hypot(tx,ty)||1,nx=-ty/L,ny=tx/L,a0=[p0[0]+nx*o1*K,p0[1]+ny*o1*K],a1=[p1[0]+nx*o2*K,p1[1]+ny*o2*K];
       return resample([a0,a1],6)}
     for(let pass=0;pass<3;pass++)out=out.map((p,i)=>{if(i<2||i>out.length-3)return p;let sx=0,sy=0;for(let k=-2;k<=2;k++){sx+=out[i+k][0];sy+=out[i+k][1]}return [sx/5,sy/5]});
-    return resample(out,6)})}
+    return resample(out,6)});return snapJoins(res,orig)}
+function snapJoins(res,orig){if(!orig||orig.length!==res.length)return res;const E=[];res.forEach((st,i)=>{if(st.length<2||orig[i].length<1)return;const o=orig[i];E.push({i,end:0,o:o[0],p:st[0]},{i,end:1,o:o[o.length-1],p:st[st.length-1]})});const T=res.map(()=>[null,null]);for(let a=0;a<E.length;a++)for(let b=a+1;b<E.length;b++){const A=E[a],B=E[b];if(A.i===B.i)continue;if(Math.hypot(A.o[0]-B.o[0],A.o[1]-B.o[1])>.03)continue;const m=[(A.p[0]+B.p[0])/2,(A.p[1]+B.p[1])/2];T[A.i][A.end]=m;T[B.i][B.end]=m}return res.map((st,i)=>{const [ts,te]=T[i];if(!ts&&!te)return st;if(orig[i].length===2)return resample([ts||st[0],te||st[st.length-1]],6);const n=st.length,f=Math.max(2,Math.round(n*.35));let out=st.map(p=>p.slice());if(ts){const dx=ts[0]-st[0][0],dy=ts[1]-st[0][1];for(let k=0;k<Math.min(f,n);k++){const w=1-k/f;out[k][0]+=dx*w;out[k][1]+=dy*w}}if(te){const dx=te[0]-st[n-1][0],dy=te[1]-st[n-1][1];for(let k=0;k<Math.min(f,n);k++){const w=1-k/f;out[n-1-k][0]+=dx*w;out[n-1-k][1]+=dy*w}}return out})}
 function catmull(pts,steps=10){if(pts.length<3)return pts;const o=[];const P=[pts[0],...pts,pts[pts.length-1]];
   for(let i=1;i<P.length-2;i++)for(let t=0;t<steps;t++){const u=t/steps,[p0,p1,p2,p3]=[P[i-1],P[i],P[i+1],P[i+2]];
     o.push([0,1].map(k=>.5*((2*p1[k])+(-p0[k]+p2[k])*u+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u*u+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u*u*u)));}
