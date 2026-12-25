@@ -458,12 +458,12 @@ html.isboy .shq{background:linear-gradient(#ff5252,#2a6fdb)}
 .srow{cursor:pointer;pointer-events:auto}
 #starHelp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(40,20,60,.45);font-family:"Baloo 2","Fredoka",system-ui,sans-serif}
 #starHelp .box{position:relative;width:min(640px,92vw);max-height:92vh;overflow:auto;background:#fff;border-radius:28px;border:5px solid var(--se);box-shadow:0 14px 40px rgba(0,0,0,.25);padding:22px 22px 18px}
-#starHelp h2{margin:0 0 2px;text-align:center;color:var(--sa);font-size:clamp(22px,4vw,30px)}
+#starHelp h2{margin:0 0 10px;padding:0 34px;text-align:center;color:var(--sa);font-size:clamp(22px,4vw,30px)}
 #starHelp .ar{direction:rtl;text-align:center;color:#555;font-size:clamp(14px,2.6vw,18px);margin:0 0 14px;font-family:system-ui,sans-serif}
 #starHelp .sec{background:var(--ss);border-radius:20px;padding:12px;margin:10px 0}
-#starHelp .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+#starHelp .lbl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-bottom:8px}#starHelp .lbl b,#starHelp .lbl span{white-space:nowrap}
 #starHelp .lbl b{color:var(--sb);font-size:clamp(16px,3vw,21px)}
-#starHelp .lbl span{direction:rtl;color:#444;font-size:clamp(13px,2.4vw,16px);font-family:system-ui,sans-serif}
+#starHelp .lbl span{color:#444;font-size:clamp(13px,2.4vw,17px);font-weight:700}
 #starHelp .row{display:flex;justify-content:space-around;align-items:center;gap:6px}
 #starHelp .it{display:flex;flex-direction:column;align-items:center;gap:2px}
 #starHelp .it img.g{width:clamp(70px,14vw,96px);height:auto}
@@ -486,10 +486,10 @@ var games=['a/420678780e9907.webp','a/7f6085ce68a168.webp','a/e326e00a6d378c.web
 var d=document.createElement('div');d.id='starHelp';
 d.style.setProperty('--sa',C.a);d.style.setProperty('--sb',C.b);d.style.setProperty('--ss',C.s);d.style.setProperty('--se',C.e);
 d.innerHTML='<div class="box" role="dialog" aria-label="How to get the 6 stars"><button class="x" aria-label="Close">×</button>'+
-'<h2>How to get the 6 stars ⭐</h2><p class="ar">كيف يحصل طفلك على النجوم الستة؟</p>'+
-'<div class="sec"><div class="lbl"><b>Play the 3 games</b><span>كل لعبة يخلّصها = نجمة</span></div><div class="row">'+games.map(function(g){return '<div class="it"><img class="g" src="'+g+'" alt=""><span class="eq">↓</span>'+star+'</div>'}).join('')+'</div></div>'+
-'<div class="sec"><div class="lbl"><b>Do the worksheets</b><span>كل ورقتين عمل = نجمة</span></div><div class="row">'+[1,2,3].map(function(){return '<div class="it"><div class="pair">'+paper+paper+'</div><span class="eq">↓</span>'+star+'</div>'}).join('')+'</div>'+
-'<p class="note">Get 3 out of 4 right or more<span class="ar2">لازم يجاوب صح على 3 من 4 أو أكثر</span></p></div>'+
+'<h2>How to get the 6 stars ⭐</h2>'+
+'<div class="sec"><div class="lbl"><b>Play the 3 games</b><span>1 game = 1 star</span></div><div class="row">'+games.map(function(g){return '<div class="it"><img class="g" src="'+g+'" alt=""><span class="eq">↓</span>'+star+'</div>'}).join('')+'</div></div>'+
+'<div class="sec"><div class="lbl"><b>Do the worksheets</b><span>2 worksheets = 1 star</span></div><div class="row">'+[1,2,3].map(function(){return '<div class="it"><div class="pair">'+paper+paper+'</div><span class="eq">↓</span>'+star+'</div>'}).join('')+'</div>'+
+'<p class="note">Get 3 out of 4 right or more</p></div>'+
 '<button class="ok">OK</button></div>';
 function close(ev){if(ev){ev.preventDefault();ev.stopPropagation()}d.remove()}
 d.addEventListener('click',function(ev){if(ev.target===d)close(ev)});
