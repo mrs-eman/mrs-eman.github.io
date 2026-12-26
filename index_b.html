@@ -503,6 +503,31 @@ add();if(document.readyState==='loading')document.addEventListener('DOMContentLo
 try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
+<style id="appbarcss">
+#appBar{position:fixed;left:50%;bottom:max(60px,calc(env(safe-area-inset-bottom) + 48px));transform:translateX(-50%);z-index:9990;display:flex;align-items:center;gap:10px;width:min(560px,94vw);padding:10px 12px 10px 16px;border-radius:22px;background:#fff;border:3px solid #ffb3d6;box-shadow:0 8px 24px rgba(0,0,0,.22);font:700 clamp(14px,2.2vw,19px)/1.25 "Baloo 2","Fredoka",system-ui,sans-serif;color:#5a2a4a}
+html.isboy #appBar{border-color:#9cc1ff;color:#1f3c6e}
+#appBar .t{flex:1}
+#appBar a{flex:none;text-decoration:none;color:#fff;background:linear-gradient(#ff5fae,#e0307f);border-radius:999px;padding:8px 14px;white-space:nowrap}
+html.isboy #appBar a{background:linear-gradient(#ff5252,#2a6fdb)}
+#appBar button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#f3f3f3;color:#777;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
+</style>
+<script id="appbarjs">
+(function(){try{
+var ua=navigator.userAgent||'';
+if(!/Android/i.test(ua))return;
+if(/bot|crawler|spider|Googlebot|HeadlessChrome|Lighthouse/i.test(ua)||navigator.webdriver)return;
+var mm=function(q){try{return matchMedia(q).matches}catch(e){return false}};
+if(mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(display-mode: minimal-ui)'))return;
+if(/[?&]twa=1/.test(location.search)||/^android-app:/.test(document.referrer||'')||String(window.name||'').indexOf('mea-app')>-1)return;
+try{if(sessionStorage.getItem('mea-app')||sessionStorage.getItem('mea-appbar-x'))return}catch(e){}
+function show(){if(document.getElementById('appBar'))return;
+var d=document.createElement('div');d.id='appBar';d.setAttribute('role','note');
+d.innerHTML='<span class="t">Have the app? Open it from the <b>Alphabet Kingdom</b> icon.</span><a href="https://play.google.com/store/apps/details?id=com.mrseman.alphabetworld" target="_blank" rel="noopener">Google Play</a><button type="button" aria-label="Close">×</button>';
+d.querySelector('button').addEventListener('click',function(){X=1;try{sessionStorage.setItem('mea-appbar-x','1')}catch(e){}d.remove()});
+document.body.appendChild(d)}
+var X=0;function tick(){try{if(X||sessionStorage.getItem('mea-appbar-x'))return}catch(e){}show()}[1500,4000,8000,12000,20000].forEach(function(t){setTimeout(tick,t)});
+}catch(e){}})();
+</script>
 </body></html>
 
 <script>function __wsq(n,need){try{var w=JSON.parse(localStorage.getItem('lfg-map'+n+'-wsdone')||'[]').map(String);w=w.filter(function(x,j){return w.indexOf(x)===j});var sc={};try{sc=JSON.parse(localStorage.getItem('lfg-map'+n+'-wsscore')||'{}')||{}}catch(e){}var g=0,t=0;w.forEach(function(k){var s=sc[k];if(s&&s[1]>0){g+=s[0];t+=s[1]}else{g+=6;t+=6}});return w.length>=need&&t>0&&g/t>=0.75}catch(e){return false}}
